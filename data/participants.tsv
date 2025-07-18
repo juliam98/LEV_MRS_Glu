@@ -1,0 +1,76 @@
+participant_id	age	date_of_birth	sex	pathology	handedness	MRI1_date	MRI2_date	MRI1_dosing	MRI2_dosing	MEG1_date	MEG2_date	MEG1_dosing	MEG2_dosing	PET1_date	PET2_date	PET1_dosing	PET2_dosing
+101	23	26/04/2000	Female	HC	?	N/A	N/A	N/A	N/A								
+102	35	22/12/1987	Female	HC	?	07/11/2023	10/11/2023	drug	placebo								
+103	18	09/06/2005	Male	HC	?	14/11/2023	15/11/2023	placebo	drug								
+104	25	14/03/1998	Male	HC	?	14/02/2024	21/02/2024	placebo	drug								
+105	23	14/04/2000	Female	HC	?	N/A	N/A	N/A	N/A								
+106	18	14/03/2005	Female	HC	?	16/02/2024	22/02/2024	drug	placebo								
+107	25	02/10/1998	Male	HC	?	N/A	N/A	N/A	N/A								
+108			Female	HC	?	N/A	N/A	N/A	N/A								
+109	60	25/05/1964	Female	HC	?	23/07/2024	30/07/2024	drug	placebo								
+110	29	03/02/1995	Male	HC	?	N/A	N/A	N/A	N/A								
+111	64	29/12/1959	Male	HC	?	09/09/2024	12/09/2024	drug	placebo								
+112	60	28/02/1964	Male	HC	?	22/04/2024	04/11/2024	placebo	drug								
+113	28	22/11/1995	Male	HC	?	N/A	N/A	N/A	N/A	17/09/2024							
+114	32	05/02/1992	Male	HC	R	13/01/2025	20/01/2025	drug	placebo								
+201	29	05/03/1993	Male	SZ	?	N/A	N/A	N/A	N/A								
+202	46	18/07/1976	Female	SZ	?	N/A	N/A	N/A	N/A								
+203	30	21/12/1991	Female	SZ	?	N/A	N/A	N/A	N/A								
+204	38	13/09/1984	Male	SZ	?	N/A	N/A	N/A	N/A								
+205			Female	SZ	?	N/A	N/A	N/A	N/A								
+206	51	03/08/1971	Female	SZ	?	N/A	N/A	N/A	N/A								
+207	39	13/09/1984	Male	SZ	?	26/10/2023	09/11/2023	placebo	drug								
+208	40	18/01/1983	Female	SZ	?	N/A	N/A	N/A	N/A								
+209	31	21/12/1991	Female	SZ	?	31/10/2023	02/11/2023	placebo	drug								
+210	64	14/07/1959	Male	SZ	?	02/11/2023	07/11/2023	drug	placebo								
+211	44	10/01/1980	Female	SZ	?	22/02/2024	27/02/2024	drug	placebo								
+212	32	20/03/1991	Male	SZ	?	22/10/2024	04/11/2024	N/A	N/A								
+213	52	03/03/1971	Male	SZ	?	15/03/2024	21/03/2024	placebo	drug								
+214	47	08/05/1976	Male	SZ	?	N/A	N/A	N/A	N/A								
+215	43	11/01/1981	Male	SZ	?	11/04/2024	18/04/2024	placebo	drug								
+216	31	29/01/1993	Female	SZ	?	16/04/2024	18/04/2024	drug	placebo								
+217	34	26/10/1989	Male	SZ	?	17/04/2024	19/04/2024	placebo	drug								
+218	42	06/04/1982	Male	SZ	?	24/04/2024	01/05/2024	drug	placebo								
+219	41	01/05/1983	Male	SZ	?	25/03/2025	27/03/2025	drug	placebo								
+220	41	05/02/1983	Male	SZ	?	N/A	N/A	N/A	N/A								
+221	42	15/06/1981	Female	SZ	?	N/A	N/A	N/A	N/A								
+222	22	17/03/2002	Female	SZ	?	17/06/2024	24/06/2024	drug	placebo								
+223	56	07/07/1967	Male	SZ	?	26/06/2024	03/07/2024	drug	placebo								
+224	26	20/01/1998	Male	SZ	?	09/10/2024	30/10/2024	drug	placebo								
+225	29	02/07/1994	Female	SZ	?	N/A	N/A	N/A	N/A								
+226	32	24/04/1992	Male	SZ	?	N/A	N/A	N/A	N/A								
+227	28	19/07/1996	Female	SZ	?	N/A	N/A	N/A	N/A								
+228	36	26/11/1987	Male	SZ	?	18/09/2024	02/10/2024	placebo	drug								
+229	35	25/06/1989	Male	SZ	?	05/11/2024	07/11/2024	drug	placebo								
+230	52	17/11/1971	Male	SZ	?	12/11/2024	14/11/2024	drug	placebo								
+231	53	10/05/1971	Male	SZ		19/11/2024	03/12/2024	drug	placebo								
+232	38	29/08/1986	Male	SZ		20/11/2024	28/11/2024	placebo	drug								
+233	25	03/10/1999	Male	SZ		18/12/2024	20/12/2024	placebo	drug								
+234	31	10/10/1993	Male	SZ	L	13/01/2025	20/01/2025	placebo	drug								
+237	50	16/10/1974	Female	SZ		20/02/2025	03/03/2025	placebo	drug								
+402	41	22/10/1983	Male	SZ		07/04/2025	10/04/2025	placebo	drug								
+403	28	22/01/1997	Male	SZ		02/04/2025	04/04/2025	placebo	drug								
+404	57	20/08/1967	Male	SZ		14/04/2025	24/04/2025	drug	placebo								
+405	40	06/12/1984	Female	SZ		17/04/2025	N/A	placebo	drug								
+406	34	03/05/1990	Male	SZ		23/04/2025	08/05/2025	drug	placebo								
+407	54	16/02/1971	Male	SZ		15/05/2025	N/A	drug	placebo								
+408	61	03/09/1963	Male	SZ		12/05/2025	14/05/2025	placebo	drug								
+238	63	19/08/1961	Female	SZ		06/06/2025	N/A	placebo	drug								
+409	26	23/11/1998	Male	SZ		N/A	N/A	N/A	N/A								
+410	48	04/03/1977	Female	SZ		12/06/2025	19/06/2025	drug	placebo								
+411	56	13/06/1968	Male	SZ		12/06/2025	19/06/2025	placebo	drug								
+412	31	23/12/1993	Male	SZ		01/07/2025	09/07/2025	placebo	drug								
+115	50	29/08/1974	Male	HC		06/03/2025	13/03/2025	placebo	drug								
+116	54	17/10/1970	Male	HC		29/04/2025	01/05/2025	placebo	drug								
+117	46	11/08/1978	Female	HC		20/03/2025	25/03/2025	drug	placebo								
+118	31	17/01/1994	Male	HC		03/04/2025	08/04/2025	drug	placebo								
+119	29	21/01/1996	Female	HC		26/03/2025		placebo	drug								
+120	29	02/12/1995	Female	HC		16/04/2025	23/04/2025	drug	placebo								
+121	61	28/03/1963	Female	HC		26/03/2025	08/04/2025	placebo	drug								
+122				HC		N/A	N/A										
+123	29	30/09/1995	Male	HC		16/04/2025	24/04/2025	placebo	drug								
+124	41	20/02/1984	Male	HC		31/03/2025	17/04/2025	placebo	drug								
+125	32	17/12/1992	Male	HC		N/A	N/A										
+126	36	23/12/1988	Female	HC		30/04/2025	12/05/2025	drug	placebo								
+127	30	21/08/1994	Male	HC		09/06/2025	01/07/2025	placebo	drug								
+413	31	17/01/1994	Female	SZ		29/07/2025	01/08/2025	drug	placebo								
