@@ -1,12 +1,13 @@
 import pandas as pd
 from MRS_QC import exclude_spectra
 import os
+import numpy as np
 
 class MRSResults:
     """
     Class for storing MRS results and matching them to participant data.
     """
-    def __init__(self, voi, exclude=None):
+    def __init__(self, voi, exclude=None, remove_outliers=True):
         """
         Initialise the class with the VOI name and the path to the results file.
         Parameters
@@ -23,6 +24,7 @@ class MRSResults:
         self.voi = voi
         self._results_path = f"data/{self.voi}/A_TissCorrWaterScaled_Voxel_1_Basis_1.tsv"
         self.exclude = exclude
+        self.remove_outliers = remove_outliers
 
     @property
     def results(self):
@@ -56,7 +58,6 @@ class MRSResults:
         # exclude participants if specified
         if self.exclude is not None:
             for sub, ses in self.exclude:
-                print(f"Excluding participant {sub} session {ses}")
                 self._results_matched = self._results_matched[
                     ~(
                         (self._results_matched['sub'].astype(str) == str(sub)) &
@@ -78,7 +79,16 @@ class MRSResults:
     def results(self, value):
         self._results_matched = value
 
-    def metabolite_values(self, metabolite:str):
+    # Function to detect outliers using IQR
+    def detect_low_outliers_iqr(self, data):
+        Q1 = data.quantile(0.25)
+        Q3 = data.quantile(0.75)
+        IQR = Q3 - Q1
+        lower_bound = Q1 - 1.5 * IQR
+        upper_bound = Q3 + 1.5 * IQR
+        return (data < lower_bound) | (data > upper_bound)
+
+    def metabolite_values(self, metabolite:str, exclude_single_session:bool=False):
         """
         Clean the data by removing single session participants.
         Parameters
@@ -87,19 +97,46 @@ class MRSResults:
             Name of the metabolite to be extracted from the results file. Either `Glu` or `Glx`, but others outputted by Osprey will work too, idc.
         """
         metabolite_values = self.results[['sub', 'ses', 'pathology', 'dosing', metabolite]]
-        if os.path.exists(f"output/{self.voi}")==False:
+        
+        # Remove outliers (before any reshaping)
+        if self.remove_outliers:
+            outliers = self.detect_low_outliers_iqr(metabolite_values[metabolite])
+            if outliers.any():
+                print(f"Outliers detected in {metabolite} values for {self.voi}:")
+                print(metabolite_values[outliers])
+                metabolite_values = metabolite_values[~outliers]
+            else:
+                print(f"No outliers detected in {metabolite} values for {self.voi}.")
+        else:
+            print(f"Outliers not removed for {metabolite} values for {self.voi}.")
+
+        if exclude_single_session: # Drop participants with only one session
+            metabolite_values = metabolite_values.pivot_table(index=['sub', 'pathology'], columns=['dosing'], values=metabolite, aggfunc='first').reset_index()
+            metabolite_values.dropna(inplace=True)
+            # back into the old shape
+            metabolite_values = metabolite_values.melt(id_vars=['sub', 'pathology'], value_vars=['drug', 'placebo'], var_name='dosing')
+        else:
+            metabolite_values = metabolite_values.rename(columns={metabolite: 'value'})
+        
+        if not os.path.exists(f"output/{self.voi}"):
             os.makedirs(f"output/{self.voi}")
         metabolite_values.to_csv(f"output/{self.voi}/{self.voi}_{metabolite}_values.tsv", sep='\t', index=False)
 
         return metabolite_values
     
 if __name__ == "__main__":
-    ACC_exclude = exclude_spectra('ACC')
-    Hipp_exclude = exclude_spectra('Hipp')
-    # Glu
-    # MRSResults("ACC", exclude=ACC_exclude).metabolite_values(metabolite='Glu')
-    MRSResults("Hipp", exclude=Hipp_exclude).metabolite_values(metabolite='Glu')
-    # Glx
-    # MRSResults("ACC", exclude=ACC_exclude).metabolite_values(metabolite='Glx')
-    # MRSResults("Hipp", exclude=Hipp_exclude).metabolite_values(metabolite='Glx')
+    voi = 'ACC' # change for 'Hipp' or 'ACC'
+    metabolite = 'Glu' # change for 'Glu' or 'Glx'
+
+    # find out which scans to exclude
+    QM_exclude = exclude_spectra(voi)
+    exclude_visual_df = pd.read_csv(f"data/{voi}/{voi}_exclude_visual_inspection.csv", sep=',')
+    exclude_visual = [tuple(map(str, row)) for row in exclude_visual_df.values]
+    # join excluded participants
+    exclude = QM_exclude + exclude_visual
+
+    mrs_results = MRSResults(voi, exclude=exclude, remove_outliers=True)
+    # get data
+    mrs_results.metabolite_values(metabolite=metabolite, exclude_single_session=False)
+
     

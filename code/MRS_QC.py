@@ -21,7 +21,3 @@ def exclude_spectra(roi):
     exclude = QMdf[bad_fwhm | bad_snr][["sub", "ses"]]
     to_exclude = [tuple(map(str, row)) for row in exclude.values]
     return to_exclude
-
-if __name__ == "__main__":
-    # Example usage
-    a = exclude_spectra('Hipp')
